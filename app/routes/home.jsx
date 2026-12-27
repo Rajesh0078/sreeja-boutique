@@ -104,9 +104,9 @@ export default function Home() {
     <main className="overflow-hidden">
       <section className="relative isolate min-h-155 bg-[#2A171D] sm:min-h-172.5">
         <img
-          src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=2200&q=90"
+          src="https://images.unsplash.com/photo-1769500804057-ca1391bf4617?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400"
           alt="Traditional Indian bridal saree with intricate detailing"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-[72%_center]"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center]"
         />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#211117_0%,rgba(42,23,29,0.96)_35%,rgba(42,23,29,0.78)_52%,rgba(42,23,29,0.35)_72%,transparent_100%)]" />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#211117]/45 via-transparent to-[#211117]/15" />
