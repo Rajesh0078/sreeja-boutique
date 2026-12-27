@@ -5,7 +5,7 @@ import { products, formatPrice } from "../data/products";
 export function meta() { return [{ title: "Sarees | Sreeja's Bridal Boutique" }, { name: "description", content: "Discover bridal silks, Kanchipuram, Banarasi and timeless sarees for every celebration." }]; }
 export default function Sarees() {
  const [collection,setCollection]=useState("All"), [sort,setSort]=useState("featured");
- const collections=["All","Bridal silk","Banarasi","Traditional silk"];
+ const collections=["All","Bridal silk","Banarasi","Traditional silk","Soft silk"];
  const items=useMemo(()=>{const list=products.filter(p=>p.category==="Sarees"&&(collection==="All"||p.collection===collection));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);return list;},[collection,sort]);
  return <main className="bg-white text-[#30252A]"><div className="px-4 pt-5 sm:px-6 lg:px-10"><nav className="pb-5 text-[11px] text-[#938984]"><Link to="/">Home</Link><span className="mx-2">/</span><span className="text-[#681C32]">Sarees</span></nav></div>
  <section className="relative mx-4 overflow-hidden border-y border-[#E6D8CC] bg-[#F7F1EB] md:mx-6 lg:mx-10">
