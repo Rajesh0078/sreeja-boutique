@@ -151,7 +151,7 @@ export default function BridalCollection() {
                     <div className="pt-3">
                       <p className="text-[9px] uppercase tracking-[0.16em] text-[#9A6B56]">{product.type} · {product.color}</p>
                       <h3 className="mt-1 font-brand text-xl leading-tight text-[#321D24] sm:text-2xl">{product.name}</h3>
-                      <div className="mt-2 flex items-center justify-between gap-2"><span className="text-xs font-medium text-[#681C32]">{formatPrice(product.price)}</span><button type="button" aria-label={`Add ${product.name} to wishlist`} className="text-lg text-[#8A4658] transition-colors hover:text-[#681C32]">♡</button></div>
+                      <div className="mt-2 flex items-center justify-between gap-2"><span className="text-xs font-medium text-[#681C32]">{formatPrice(product.price)}</span><span aria-hidden="true" className="text-lg text-[#8A4658]">♡</span></div>
                     </div>
                   </article>
                 ))}
