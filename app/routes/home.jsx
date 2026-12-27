@@ -1,6 +1,56 @@
 import React from "react";
 import { Link } from "react-router";
 import NewsLetter from "../components/NewsLetter";
+import { products, formatPrice } from "../data/products";
+
+const categories = [
+  {
+    name: "Bridal Sarees",
+    note: "For the moments you will remember forever",
+    image:
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=85",
+    to: "/bridal-collection",
+  },
+  {
+    name: "Everyday Elegance",
+    note: "Beautiful weaves for every day",
+    image:
+      "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1000&q=85",
+    to: "/sarees",
+  },
+  {
+    name: "Jewellery",
+    note: "The finishing touch to every look",
+    image:
+      "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=85",
+    to: "/jewellery",
+  },
+  {
+    name: "Occasion Wear",
+    note: "Made for celebrations, big and small",
+    image:
+      "https://labelmonik.com/cdn/shop/files/MK_50.png?v=1769162789&width=1000",
+    to: "/dresses",
+  },
+];
+
+const bestsellerIds = [
+  "royal-kanchipuram-bridal-silk-saree",
+  "liyara-temple-necklace-set",
+  "maroon-banarasi-wedding-saree",
+  "heritage-gold-temple-jewellery-set",
+];
+const newArrivalIds = [
+  "midnight-blue-temple-border-saree",
+  "haldi-mustard-soft-silk-saree",
+  "ruby-pearl-bridal-choker",
+  "antique-gold-jhumka-earrings",
+];
+const bestsellers = bestsellerIds.map(id => products.find(product => product.id === id)).filter(Boolean);
+const newArrivals = newArrivalIds.map(id => products.find(product => product.id === id)).filter(Boolean);port React from "react";
+import { Link } from "react-router";
+import NewsLetter from "../components/NewsLetter";
+import { products, formatPrice } from "../data/products";
 
 const categories = [
   {
@@ -193,7 +243,7 @@ export default function Home() {
             eyebrow="Find your something special"
             title="A collection for every chapter"
             description="Explore thoughtfully selected styles for the celebrations, traditions and little moments that make life yours."
-            link="/collections"
+            link="/bridal-collection"
             linkLabel="View all collections"
           />
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
@@ -279,27 +329,22 @@ export default function Home() {
             eyebrow="Loved by our customers"
             title="Bestsellers"
             description="The pieces everyone is falling for. Discover timeless favourites chosen for celebrations and beyond."
-            link="/collections"
+            link="/bridal-collection"
             linkLabel="Shop bestsellers"
           />
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-            {featuredProducts.map((product) => (
-              <Link to="/collections" key={product.name} className="group min-w-0">
-                <div className="relative aspect-4/5 overflow-hidden bg-[#F2EBE4]">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            {bestsellers.map((product) => (
+              <Link to={`/products/${product.id}`} key={product.id} className="group min-w-0">
+                <div className="relative aspect-[3/4] overflow-hidden bg-[#F2EBE4]">
                   <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <span className="absolute left-3 top-3 bg-[#FBF8F4] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#681C32] sm:left-4 sm:top-4">Bestseller</span>
+                  <span className="absolute left-3 top-3 bg-[#FBF8F4] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#681C32]">Bestseller</span>
                 </div>
-                <div className="flex flex-col gap-1 pt-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h3 className="font-brand text-xl text-[#321D24] sm:text-2xl">{product.name}</h3>
-                    <p className="mt-1 text-[11px] text-[#8A7B73]">{product.category}</p>
-                  </div>
-                  <span className="mt-1 text-xs font-medium text-[#681C32] sm:mt-2">{product.price}</span>
-                </div>
+                <h3 className="mt-3 font-brand text-lg leading-snug text-[#321D24] sm:text-xl">{product.name}</h3>
+                <p className="mt-1 text-[10px] text-[#8A7B73]">{product.category} · {product.collection}</p>
+                <p className="mt-2 text-xs font-semibold text-[#681C32]">{formatPrice(product.price)}</p>
               </Link>
             ))}
           </div>
-          <p className="mt-5 text-[10px] leading-5 text-[#9A8B83]">Product names, images and prices are illustrative placeholders until the boutique catalogue is connected.</p>
         </section>
 
         <section className="bg-[#F7F1EA]">
@@ -308,31 +353,22 @@ export default function Home() {
               eyebrow="Fresh from the boutique"
               title="New arrivals"
               description="Meet the latest additions to our edit, selected to bring something special to your wardrobe."
-              link="/new-arrivals"
+              link="/sarees"
               linkLabel="Discover what's new"
             />
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-              {[
-                { name: "The Rosewater Saree", category: "Soft festive drape", price: "₹7,250", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=900&q=85" },
-                { name: "The Temple Glow", category: "Antique-finish jewellery", price: "₹2,850", image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85" },
-                { name: "The Celebration Edit", category: "Occasion-ready ensemble", price: "₹9,450", image: "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=900&q=85" },
-              ].map((product) => (
-                <Link to="/new-arrivals" key={product.name} className="group min-w-0">
-                  <div className="relative aspect-4/5 overflow-hidden bg-[#EDE3D9]">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+              {newArrivals.map((product) => (
+                <Link to={`/products/${product.id}`} key={product.id} className="group min-w-0">
+                  <div className="relative aspect-[3/4] overflow-hidden bg-[#EDE3D9]">
                     <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <span className="absolute left-3 top-3 bg-[#681C32] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-white sm:left-4 sm:top-4">New</span>
+                    <span className="absolute left-3 top-3 bg-[#681C32] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-white">New arrival</span>
                   </div>
-                  <div className="flex flex-col gap-1 pt-4 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <h3 className="font-brand text-xl text-[#321D24] sm:text-2xl">{product.name}</h3>
-                      <p className="mt-1 text-[11px] text-[#8A7B73]">{product.category}</p>
-                    </div>
-                    <span className="mt-1 text-xs font-medium text-[#681C32] sm:mt-2">{product.price}</span>
-                  </div>
+                  <h3 className="mt-3 font-brand text-lg leading-snug text-[#321D24] sm:text-xl">{product.name}</h3>
+                  <p className="mt-1 text-[10px] text-[#8A7B73]">{product.category} · {product.collection}</p>
+                  <p className="mt-2 text-xs font-semibold text-[#681C32]">{formatPrice(product.price)}</p>
                 </Link>
               ))}
             </div>
-            <p className="mt-5 text-[10px] leading-5 text-[#9A8B83]">New-arrival product details are sample content and will be replaced by the live catalogue.</p>
           </div>
         </section>
 
