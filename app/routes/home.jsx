@@ -28,7 +28,7 @@ const categories = [
     name: "Occasion Wear",
     note: "Made for celebrations, big and small",
     image:
-      "https://images.unsplash.com/photo-1583391733958-d6e2b7f4f3d4?auto=format&fit=crop&w=1000&q=85",
+      "https://labelmonik.com/cdn/shop/files/MK_50.png?v=1769162789&width=1000",
     to: "/dresses",
   },
 ];
@@ -103,13 +103,16 @@ export default function Home() {
   return (
     <main className="overflow-hidden">
       <section className="relative isolate min-h-155 bg-[#2A171D] sm:min-h-172.5">
-        <img
-          src="https://images.unsplash.com/photo-1769500804057-ca1391bf4617?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400"
-          alt="Traditional Indian bridal saree with intricate detailing"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center]"
-        />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#211117_0%,rgba(42,23,29,0.96)_35%,rgba(42,23,29,0.78)_52%,rgba(42,23,29,0.35)_72%,transparent_100%)]" />
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#211117]/45 via-transparent to-[#211117]/15" />
+        <div className="absolute inset-y-0 right-0 -z-20 flex w-[58%] items-end justify-end">
+          <img
+            src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1600&q=90"
+            alt="Bride wearing an elegant traditional Indian saree"
+            className="h-full w-full object-contain object-right-bottom"
+            style={{ maskImage: "linear-gradient(to right, transparent 0%, black 24%, black 100%)" }}
+          />
+        </div>
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#211117_0%,rgba(33,17,23,0.98)_34%,rgba(33,17,23,0.78)_49%,rgba(33,17,23,0.22)_68%,transparent_82%)]" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#211117]/40 via-transparent to-[#211117]/15" />
         <div className="mx-auto flex min-h-155 max-w-360 items-center px-6 py-20 sm:min-h-172.5 sm:px-10 lg:px-16">
           <div className="max-w-2xl text-white md:max-w-[52%]">
             <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E6C99C] sm:text-xs">
