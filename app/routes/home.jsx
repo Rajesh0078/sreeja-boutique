@@ -102,14 +102,14 @@ function SectionHeading({ eyebrow, title, description, link, linkLabel }) {
 export default function Home() {
   return (
     <main className="overflow-hidden">
-      <section className="relative overflow-hidden bg-[#F7F1EA]">
-        <div className="mx-auto grid min-h-[680px] max-w-360 items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:px-16 lg:py-16">
-          <div className="relative z-10 max-w-2xl py-8 lg:py-12">
-            <p className="mb-7 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.32em] text-[#956B56] sm:text-xs">
+      <section className="relative min-h-[calc(100dvh-112px)] overflow-hidden bg-[#F7F1EA]">
+        <div className="mx-auto grid min-h-[calc(100dvh-112px)] max-w-360 items-center gap-7 px-6 py-8 sm:px-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:px-16 lg:py-8">
+          <div className="relative z-10 max-w-2xl py-2 lg:py-4">
+            <p className="mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.32em] text-[#956B56] sm:text-xs">
               <span className="h-px w-9 bg-[#B78C67]" />
               Sreeja's Bridal Boutique
             </p>
-            <h1 className="font-brand text-6xl font-medium leading-[0.98] tracking-tight text-[#351D27] sm:text-7xl lg:text-[88px]">
+            <h1 className="font-brand text-5xl font-medium leading-[0.98] tracking-tight text-[#351D27] sm:text-6xl lg:text-[clamp(58px,5.6vw,82px)]">
               Dress for the
               <br />
               <span className="italic text-[#8A4658]">moments</span>
@@ -118,11 +118,11 @@ export default function Home() {
               <br />
               memories.
             </h1>
-            <p className="mt-7 max-w-md text-sm leading-7 text-[#756760] sm:text-base">
+            <p className="mt-5 max-w-md text-sm leading-6 text-[#756760] sm:text-base sm:leading-7">
               Discover beautiful sarees, thoughtful jewellery and occasion
               wear chosen to make your celebrations feel unmistakably yours.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 to="/collections"
                 className="inline-flex min-h-12 items-center justify-center bg-[#681C32] px-7 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#4E1426]"
@@ -136,16 +136,16 @@ export default function Home() {
                 Bridal edit
               </Link>
             </div>
-            <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-[#DCCFC3] pt-5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#8A776C]">
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-[#DCCFC3] pt-4 text-[10px] font-medium uppercase tracking-[0.16em] text-[#8A776C]">
               <span>Thoughtfully curated</span>
               <span className="hidden h-1 w-1 rounded-full bg-[#B78C67] sm:block" />
               <span>Tradition, reimagined</span>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[650px] lg:ml-auto">
+          <div className="relative mx-auto w-full max-w-[590px] lg:ml-auto">
             <div className="absolute -right-5 -top-5 h-[78%] w-[78%] border border-[#C7A47D] sm:-right-7 sm:-top-7" />
-            <div className="relative aspect-[4/5] overflow-hidden bg-[#E8DCD0]">
+            <div className="relative h-[min(68dvh,590px)] min-h-[390px] overflow-hidden bg-[#E8DCD0]">
               <img
                 src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1600&q=90"
                 alt="Elegant Indian ethnic wear styled for a celebration"
@@ -280,52 +280,66 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-360 px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
+        <section className="mx-auto max-w-360 px-6 py-16 sm:px-10 lg:px-16 lg:py-20">
           <SectionHeading
-            eyebrow="A few favourites"
-            title="Chosen for the moments that matter"
-            description="A glimpse of the styles we can't stop admiring. Find a piece that speaks to you."
+            eyebrow="Loved by our customers"
+            title="Bestsellers"
+            description="The pieces everyone is falling for. Discover timeless favourites chosen for celebrations and beyond."
             link="/collections"
-            linkLabel="Shop the edit"
+            linkLabel="Shop bestsellers"
           />
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
             {featuredProducts.map((product) => (
-              <Link
-                to="/collections"
-                key={product.name}
-                className="group min-w-0"
-              >
+              <Link to="/collections" key={product.name} className="group min-w-0">
                 <div className="relative aspect-4/5 overflow-hidden bg-[#F2EBE4]">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute left-3 top-3 bg-[#FBF8F4] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#681C32] sm:left-4 sm:top-4">
-                    {product.tag}
-                  </span>
+                  <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <span className="absolute left-3 top-3 bg-[#FBF8F4] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#681C32] sm:left-4 sm:top-4">Bestseller</span>
                 </div>
                 <div className="flex flex-col gap-1 pt-4 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <h3 className="font-brand text-xl text-[#321D24] sm:text-2xl">
-                      {product.name}
-                    </h3>
-                    <p className="mt-1 text-[11px] text-[#8A7B73]">
-                      {product.category}
-                    </p>
+                    <h3 className="font-brand text-xl text-[#321D24] sm:text-2xl">{product.name}</h3>
+                    <p className="mt-1 text-[11px] text-[#8A7B73]">{product.category}</p>
                   </div>
-                  <span className="mt-1 text-xs font-medium text-[#681C32] sm:mt-2">
-                    {product.price}
-                  </span>
+                  <span className="mt-1 text-xs font-medium text-[#681C32] sm:mt-2">{product.price}</span>
                 </div>
               </Link>
             ))}
           </div>
-          <p className="mt-6 text-[10px] leading-5 text-[#9A8B83]">
-            Product names, images and prices shown are illustrative placeholders
-            until the boutique's catalogue is connected.
-          </p>
+          <p className="mt-5 text-[10px] leading-5 text-[#9A8B83]">Product names, images and prices are illustrative placeholders until the boutique catalogue is connected.</p>
+        </section>
+
+        <section className="bg-[#F7F1EA]">
+          <div className="mx-auto max-w-360 px-6 py-16 sm:px-10 lg:px-16 lg:py-20">
+            <SectionHeading
+              eyebrow="Fresh from the boutique"
+              title="New arrivals"
+              description="Meet the latest additions to our edit, selected to bring something special to your wardrobe."
+              link="/new-arrivals"
+              linkLabel="Discover what's new"
+            />
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+              {[
+                { name: "The Rosewater Saree", category: "Soft festive drape", price: "₹7,250", image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=900&q=85" },
+                { name: "The Temple Glow", category: "Antique-finish jewellery", price: "₹2,850", image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85" },
+                { name: "The Celebration Edit", category: "Occasion-ready ensemble", price: "₹9,450", image: "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=900&q=85" },
+              ].map((product) => (
+                <Link to="/new-arrivals" key={product.name} className="group min-w-0">
+                  <div className="relative aspect-4/5 overflow-hidden bg-[#EDE3D9]">
+                    <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <span className="absolute left-3 top-3 bg-[#681C32] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-white sm:left-4 sm:top-4">New</span>
+                  </div>
+                  <div className="flex flex-col gap-1 pt-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                      <h3 className="font-brand text-xl text-[#321D24] sm:text-2xl">{product.name}</h3>
+                      <p className="mt-1 text-[11px] text-[#8A7B73]">{product.category}</p>
+                    </div>
+                    <span className="mt-1 text-xs font-medium text-[#681C32] sm:mt-2">{product.price}</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <p className="mt-5 text-[10px] leading-5 text-[#9A8B83]">New-arrival product details are sample content and will be replaced by the live catalogue.</p>
+          </div>
         </section>
 
         <section className="relative overflow-hidden bg-[#321D24]">
