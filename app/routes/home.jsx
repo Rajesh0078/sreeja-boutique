@@ -103,14 +103,13 @@ export default function Home() {
   return (
     <main className="overflow-hidden">
       <section className="relative isolate min-h-155 bg-[#2A171D] sm:min-h-172.5">
-        <div className="absolute inset-y-0 right-0 -z-20 flex w-[76%] items-end justify-end sm:w-[68%] md:w-[62%]">
-          <img
-            src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=2200&q=90"
-            alt="Traditional Indian bridal saree with intricate detailing"
-            className="h-full w-full object-contain object-right-bottom"
-          />
-        </div>
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#211117] via-[#2A171D]/95 to-[#2A171D]/20 md:via-[#2A171D]/90 md:to-transparent" />
+        <img
+          src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=2200&q=90"
+          alt="Traditional Indian bridal saree with intricate detailing"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[72%_center]"
+        />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#211117_0%,rgba(42,23,29,0.96)_35%,rgba(42,23,29,0.78)_52%,rgba(42,23,29,0.35)_72%,transparent_100%)]" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#211117]/45 via-transparent to-[#211117]/15" />
         <div className="mx-auto flex min-h-155 max-w-360 items-center px-6 py-20 sm:min-h-172.5 sm:px-10 lg:px-16">
           <div className="max-w-2xl text-white md:max-w-[52%]">
             <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E6C99C] sm:text-xs">
