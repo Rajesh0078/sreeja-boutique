@@ -243,7 +243,7 @@ export default function Home() {
             eyebrow="Find your something special"
             title="A collection for every chapter"
             description="Explore thoughtfully selected styles for the celebrations, traditions and little moments that make life yours."
-            link="/collections"
+            link="/bridal-collection"
             linkLabel="View all collections"
           />
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
@@ -329,7 +329,7 @@ export default function Home() {
             eyebrow="Loved by our customers"
             title="Bestsellers"
             description="The pieces everyone is falling for. Discover timeless favourites chosen for celebrations and beyond."
-            link="/collections"
+            link="/bridal-collection"
             linkLabel="Shop bestsellers"
           />
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
@@ -353,7 +353,7 @@ export default function Home() {
               eyebrow="Fresh from the boutique"
               title="New arrivals"
               description="Meet the latest additions to our edit, selected to bring something special to your wardrobe."
-              link="/new-arrivals"
+              link="/sarees"
               linkLabel="Discover what's new"
             />
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
