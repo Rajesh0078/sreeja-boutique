@@ -102,14 +102,14 @@ function SectionHeading({ eyebrow, title, description, link, linkLabel }) {
 export default function Home() {
   return (
     <main className="overflow-hidden">
-      <section className="relative isolate min-h-[620px] bg-[#2A171D] sm:min-h-[690px]">
+      <section className="relative isolate min-h-155 bg-[#2A171D] sm:min-h-172.5">
         <img
           src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=2200&q=90"
           alt="Traditional Indian bridal saree with intricate detailing"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-top"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#211117]/90 via-[#2A171D]/65 to-[#2A171D]/10" />
-        <div className="mx-auto flex min-h-[620px] max-w-[1440px] items-center px-6 py-20 sm:min-h-[690px] sm:px-10 lg:px-16">
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#211117]/90 via-[#2A171D]/65 to-[#2A171D]/10" />
+        <div className="mx-auto flex min-h-155 max-w-360 items-center px-6 py-20 sm:min-h-172.5 sm:px-10 lg:px-16">
           <div className="max-w-2xl text-white">
             <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E6C99C] sm:text-xs">
               A celebration of timeless Indian elegance
@@ -155,7 +155,7 @@ export default function Home() {
       </section>
 
       <section className="border-b border-[#EDE4DC] bg-[#FBF8F4]">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-y-6 px-6 py-8 sm:grid-cols-4 sm:px-10 lg:px-16">
+        <div className="mx-auto grid max-w-360 grid-cols-2 gap-y-6 px-6 py-8 sm:grid-cols-4 sm:px-10 lg:px-16">
           {[
             ["Thoughtfully curated", "Pieces chosen with care"],
             ["For every celebration", "From intimate to grand"],
@@ -169,173 +169,176 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <div className="px-10">
 
-      <section className="mx-auto max-w-[1440px] px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
-        <SectionHeading
-          eyebrow="Find your something special"
-          title="A collection for every chapter"
-          description="Explore thoughtfully selected styles for the celebrations, traditions and little moments that make life yours."
-          link="/collections"
-          linkLabel="View all collections"
-        />
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
-          {categories.map((category, index) => (
-            <Link
-              to={category.to}
-              key={category.name}
-              className={`group block ${index % 2 === 1 ? "md:mt-10" : ""}`}
-            >
-              <div className="relative aspect-[3/4] overflow-hidden bg-[#F0E8E0]">
-                <img
-                  src={category.image}
-                  alt={category.name}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#211117]/65 via-transparent to-transparent" />
-                <span className="absolute bottom-5 left-4 right-4 font-brand text-2xl text-white sm:bottom-7 sm:left-6 sm:text-3xl">
-                  {category.name}
+        <section className="mx-auto max-w-360 px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
+          <SectionHeading
+            eyebrow="Find your something special"
+            title="A collection for every chapter"
+            description="Explore thoughtfully selected styles for the celebrations, traditions and little moments that make life yours."
+            link="/collections"
+            linkLabel="View all collections"
+          />
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+            {categories.map((category, index) => (
+              <Link
+                to={category.to}
+                key={category.name}
+                className={`group block ${index % 2 === 1 ? "md:mt-10" : ""}`}
+              >
+                <div className="relative aspect-3/4 overflow-hidden bg-[#F0E8E0]">
+                  <img
+                    src={category.image}
+                    alt={category.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-linear-to-t from-[#211117]/65 via-transparent to-transparent" />
+                  <span className="absolute bottom-5 left-4 right-4 font-brand text-2xl text-white sm:bottom-7 sm:left-6 sm:text-3xl">
+                    {category.name}
+                  </span>
+                </div>
+                <p className="mt-3 text-xs leading-5 text-[#81736D]">
+                  {category.note}
+                </p>
+                <span className="mt-2 inline-block text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+                  Discover <span aria-hidden="true">↗</span>
                 </span>
-              </div>
-              <p className="mt-3 text-xs leading-5 text-[#81736D]">
-                {category.note}
-              </p>
-              <span className="mt-2 inline-block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#681C32]">
-                Discover <span aria-hidden="true">↗</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+              </Link>
+            ))}
+          </div>
+        </section>
 
-      <section className="bg-[#F5EEE7]">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 py-16 sm:px-10 lg:grid-cols-[1fr_0.9fr] lg:gap-20 lg:px-16 lg:py-24">
-          <div className="relative">
-            <img
-              src="https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=1400&q=85"
-              alt="Elegant traditional Indian attire for a special celebration"
-              loading="lazy"
-              className="aspect-[5/4] w-full object-cover"
-            />
-            <div className="absolute -bottom-5 -right-3 hidden border border-[#C6A15B] bg-[#FBF8F4] px-6 py-5 sm:block">
-              <p className="font-brand text-3xl italic text-[#681C32]">Made to be remembered</p>
-              <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-[#88766C]">
-                The Sreeja's experience
+        <section className="bg-[#F5EEE7]">
+          <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 py-16 sm:px-10 lg:grid-cols-[1fr_0.9fr] lg:gap-20 lg:px-16 lg:py-24">
+            <div className="relative">
+              <img
+                src="https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=1400&q=85"
+                alt="Elegant traditional Indian attire for a special celebration"
+                loading="lazy"
+                className="aspect-[5/4] w-full object-cover"
+              />
+              <div className="absolute -bottom-5 -right-3 hidden border border-[#C6A15B] bg-[#FBF8F4] px-6 py-5 sm:block">
+                <p className="font-brand text-3xl italic text-[#681C32]">Made to be remembered</p>
+                <p className="mt-1 text-[9px] uppercase tracking-[0.2em] text-[#88766C]">
+                  The Sreeja's experience
+                </p>
+              </div>
+            </div>
+            <div className="py-2 lg:py-8">
+              <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9A6B56]">
+                More than what you wear
               </p>
+              <h2 className="font-brand text-5xl font-medium leading-[1.05] text-[#321D24] sm:text-6xl">
+                Your story.
+                <br />
+                Your style.
+                <br />
+                <span className="italic text-[#8A4658]">Your moment.</span>
+              </h2>
+              <p className="mt-6 text-sm leading-7 text-[#766A66]">
+                We believe the right outfit does more than complete a look. It
+                becomes part of a memory. That is why every piece at Sreeja's
+                Bridal Boutique is selected with an eye for detail, a love for
+                tradition and a sense of modern grace.
+              </p>
+              <p className="mt-4 text-sm leading-7 text-[#766A66]">
+                Whether you are preparing for your big day, choosing a gift or
+                simply celebrating yourself, let us help you find something that
+                feels just right.
+              </p>
+              <Link
+                to="/about"
+                className="mt-8 inline-flex border-b border-[#8A3B50] pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#681C32] hover:text-[#A66B42]"
+              >
+                Get to know us <span className="ml-3" aria-hidden="true">↗</span>
+              </Link>
             </div>
           </div>
-          <div className="py-2 lg:py-8">
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9A6B56]">
-              More than what you wear
+        </section>
+
+        <section className="mx-auto max-w-360 px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
+          <SectionHeading
+            eyebrow="A few favourites"
+            title="Chosen for the moments that matter"
+            description="A glimpse of the styles we can't stop admiring. Find a piece that speaks to you."
+            link="/collections"
+            linkLabel="Shop the edit"
+          />
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+            {featuredProducts.map((product) => (
+              <Link
+                to="/collections"
+                key={product.name}
+                className="group min-w-0"
+              >
+                <div className="relative aspect-4/5 overflow-hidden bg-[#F2EBE4]">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3 top-3 bg-[#FBF8F4] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#681C32] sm:left-4 sm:top-4">
+                    {product.tag}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-1 pt-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h3 className="font-brand text-xl text-[#321D24] sm:text-2xl">
+                      {product.name}
+                    </h3>
+                    <p className="mt-1 text-[11px] text-[#8A7B73]">
+                      {product.category}
+                    </p>
+                  </div>
+                  <span className="mt-1 text-xs font-medium text-[#681C32] sm:mt-2">
+                    {product.price}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-6 text-[10px] leading-5 text-[#9A8B83]">
+            Product names, images and prices shown are illustrative placeholders
+            until the boutique's catalogue is connected.
+          </p>
+        </section>
+
+        <section className="relative overflow-hidden bg-[#321D24]">
+          <div className="absolute inset-0 opacity-20">
+            <img
+              src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=1800&q=80"
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="relative mx-auto flex max-w-360 flex-col items-center px-6 py-20 text-center sm:px-10 lg:px-16 lg:py-24">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#E3C397]">
+              The bridal experience
             </p>
-            <h2 className="font-brand text-5xl font-medium leading-[1.05] text-[#321D24] sm:text-6xl">
-              Your story.
-              <br />
-              Your style.
-              <br />
-              <span className="italic text-[#8A4658]">Your moment.</span>
+            <h2 className="mt-4 max-w-3xl font-brand text-5xl font-medium leading-tight text-white sm:text-6xl">
+              For the day you have always dreamed of.
             </h2>
-            <p className="mt-6 text-sm leading-7 text-[#766A66]">
-              We believe the right outfit does more than complete a look. It
-              becomes part of a memory. That is why every piece at Sreeja's
-              Bridal Boutique is selected with an eye for detail, a love for
-              tradition and a sense of modern grace.
-            </p>
-            <p className="mt-4 text-sm leading-7 text-[#766A66]">
-              Whether you are preparing for your big day, choosing a gift or
-              simply celebrating yourself, let us help you find something that
-              feels just right.
+            <p className="mt-5 max-w-xl text-sm leading-7 text-white/70">
+              Let the search for your bridal look be as special as the day itself.
+              Explore our bridal edit and find details to treasure for a lifetime.
             </p>
             <Link
-              to="/about"
-              className="mt-8 inline-flex border-b border-[#8A3B50] pb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#681C32] hover:text-[#A66B42]"
+              to="/bridal-collection"
+              className="mt-8 inline-flex min-h-12 items-center bg-[#E3C397] px-8 text-xs font-semibold uppercase tracking-[0.16em] text-[#321D24] transition-colors hover:bg-white"
             >
-              Get to know us <span className="ml-3" aria-hidden="true">↗</span>
+              Discover the bridal edit
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-[1440px] px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
-        <SectionHeading
-          eyebrow="A few favourites"
-          title="Chosen for the moments that matter"
-          description="A glimpse of the styles we can't stop admiring. Find a piece that speaks to you."
-          link="/collections"
-          linkLabel="Shop the edit"
-        />
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-          {featuredProducts.map((product) => (
-            <Link
-              to="/collections"
-              key={product.name}
-              className="group min-w-0"
-            >
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#F2EBE4]">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <span className="absolute left-3 top-3 bg-[#FBF8F4] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#681C32] sm:left-4 sm:top-4">
-                  {product.tag}
-                </span>
-              </div>
-              <div className="flex flex-col gap-1 pt-4 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h3 className="font-brand text-xl text-[#321D24] sm:text-2xl">
-                    {product.name}
-                  </h3>
-                  <p className="mt-1 text-[11px] text-[#8A7B73]">
-                    {product.category}
-                  </p>
-                </div>
-                <span className="mt-1 text-xs font-medium text-[#681C32] sm:mt-2">
-                  {product.price}
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-        <p className="mt-6 text-[10px] leading-5 text-[#9A8B83]">
-          Product names, images and prices shown are illustrative placeholders
-          until the boutique's catalogue is connected.
-        </p>
-      </section>
+        <section className="mx-auto mt-14">
+          <NewsLetter />
+        </section>
+      </div>
 
-      <section className="relative overflow-hidden bg-[#321D24]">
-        <div className="absolute inset-0 opacity-20">
-          <img
-            src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=1800&q=80"
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-        </div>
-        <div className="relative mx-auto flex max-w-[1440px] flex-col items-center px-6 py-20 text-center sm:px-10 lg:px-16 lg:py-24">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#E3C397]">
-            The bridal experience
-          </p>
-          <h2 className="mt-4 max-w-3xl font-brand text-5xl font-medium leading-tight text-white sm:text-6xl">
-            For the day you have always dreamed of.
-          </h2>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-white/70">
-            Let the search for your bridal look be as special as the day itself.
-            Explore our bridal edit and find details to treasure for a lifetime.
-          </p>
-          <Link
-            to="/bridal-collection"
-            className="mt-8 inline-flex min-h-12 items-center bg-[#E3C397] px-8 text-xs font-semibold uppercase tracking-[0.16em] text-[#321D24] transition-colors hover:bg-white"
-          >
-            Discover the bridal edit
-          </Link>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1440px] px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
-        <NewsLetter />
-      </section>
     </main>
   );
 }
