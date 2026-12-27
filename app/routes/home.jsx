@@ -108,7 +108,7 @@ export default function Home() {
           alt="Traditional Indian bridal saree with intricate detailing"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-[72%_center]"
         />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#211117] via-[#2A171D]/95 via-35% via-[#2A171D]/75 via-52% via-[#2A171D]/35 via-72% to-transparent" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#211117_0%,rgba(42,23,29,0.96)_35%,rgba(42,23,29,0.78)_52%,rgba(42,23,29,0.35)_72%,transparent_100%)]" />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#211117]/45 via-transparent to-[#211117]/15" />
         <div className="mx-auto flex min-h-155 max-w-360 items-center px-6 py-20 sm:min-h-172.5 sm:px-10 lg:px-16">
           <div className="max-w-2xl text-white md:max-w-[52%]">
