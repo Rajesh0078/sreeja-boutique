@@ -103,7 +103,7 @@ export default function Home() {
   return (
     <main className="overflow-hidden">
       <section className="relative isolate min-h-[620px] bg-[#2A171D] sm:min-h-[690px]">
-        <div className="absolute inset-y-0 right-0 -z-20 hidden w-[62%] items-end justify-end md:flex">
+        <div className="absolute inset-y-0 right-0 -z-20 flex w-[76%] items-end justify-end sm:w-[68%] md:w-[62%]">
           <img
             src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=2200&q=90"
             alt="Traditional Indian bridal saree with intricate detailing"
