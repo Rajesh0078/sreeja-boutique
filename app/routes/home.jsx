@@ -102,60 +102,79 @@ function SectionHeading({ eyebrow, title, description, link, linkLabel }) {
 export default function Home() {
   return (
     <main className="overflow-hidden">
-      <section className="relative isolate min-h-155 bg-[#2A171D] sm:min-h-172.5">
-        <div className="absolute inset-y-0 right-0 -z-20 flex w-[58%] items-end justify-end">
-          <img
-            src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1600&q=90"
-            alt="Bride wearing an elegant traditional Indian saree"
-            className="h-full w-full object-contain object-right-bottom"
-            style={{ maskImage: "linear-gradient(to right, transparent 0%, black 24%, black 100%)" }}
-          />
-        </div>
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#211117_0%,rgba(33,17,23,0.98)_34%,rgba(33,17,23,0.78)_49%,rgba(33,17,23,0.22)_68%,transparent_82%)]" />
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#211117]/40 via-transparent to-[#211117]/15" />
-        <div className="mx-auto flex min-h-155 max-w-360 items-center px-6 py-20 sm:min-h-172.5 sm:px-10 lg:px-16">
-          <div className="max-w-2xl text-white md:max-w-[52%]">
-            <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.34em] text-[#E6C99C] sm:text-xs">
-              A celebration of timeless Indian elegance
+      <section className="relative overflow-hidden bg-[#F7F1EA]">
+        <div className="mx-auto grid min-h-[680px] max-w-360 items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:px-16 lg:py-16">
+          <div className="relative z-10 max-w-2xl py-8 lg:py-12">
+            <p className="mb-7 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.32em] text-[#956B56] sm:text-xs">
+              <span className="h-px w-9 bg-[#B78C67]" />
+              Sreeja's Bridal Boutique
             </p>
-            <h1 className="font-brand text-6xl font-medium leading-[0.98] tracking-tight sm:text-7xl lg:text-8xl">
-              Every occasion
+            <h1 className="font-brand text-6xl font-medium leading-[0.98] tracking-tight text-[#351D27] sm:text-7xl lg:text-[88px]">
+              Dress for the
               <br />
-              deserves a little
+              <span className="italic text-[#8A4658]">moments</span>
               <br />
-              <span className="italic text-[#E6C99C]">extra beautiful.</span>
+              that become
+              <br />
+              memories.
             </h1>
-            <p className="mt-7 max-w-lg text-sm leading-7 text-white/80 sm:text-base">
-              From the first celebration to the wedding of your dreams, find
-              sarees, jewellery and thoughtfully chosen pieces that make every
-              moment unforgettable.
+            <p className="mt-7 max-w-md text-sm leading-7 text-[#756760] sm:text-base">
+              Discover beautiful sarees, thoughtful jewellery and occasion
+              wear chosen to make your celebrations feel unmistakably yours.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link
+                to="/collections"
+                className="inline-flex min-h-12 items-center justify-center bg-[#681C32] px-7 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#4E1426]"
+              >
+                Explore the collection
+              </Link>
               <Link
                 to="/bridal-collection"
-                className="inline-flex min-h-12 items-center justify-center bg-[#E3C397] px-7 text-xs font-semibold uppercase tracking-[0.16em] text-[#321D24] transition-colors hover:bg-white"
+                className="inline-flex min-h-12 items-center justify-center border border-[#8A4658]/45 px-7 text-xs font-semibold uppercase tracking-[0.16em] text-[#681C32] transition-colors hover:border-[#681C32] hover:bg-white/60"
               >
-                Explore bridal edit
-              </Link>
-              <Link
-                to="/sarees"
-                className="inline-flex min-h-12 items-center justify-center border border-white/65 px-7 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-[#E3C397] hover:text-[#E3C397]"
-              >
-                Discover sarees
+                Bridal edit
               </Link>
             </div>
-            <div className="mt-14 flex items-center gap-4 text-[10px] uppercase tracking-[0.2em] text-white/65">
-              <span className="h-px w-12 bg-[#E3C397]" />
-              Curated with love · Worn with joy
+            <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-[#DCCFC3] pt-5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#8A776C]">
+              <span>Thoughtfully curated</span>
+              <span className="hidden h-1 w-1 rounded-full bg-[#B78C67] sm:block" />
+              <span>Tradition, reimagined</span>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[650px] lg:ml-auto">
+            <div className="absolute -right-5 -top-5 h-[78%] w-[78%] border border-[#C7A47D] sm:-right-7 sm:-top-7" />
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#E8DCD0]">
+              <img
+                src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1600&q=90"
+                alt="Elegant Indian ethnic wear styled for a celebration"
+                className="h-full w-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-[#28151D]/45 via-transparent to-transparent" />
+              <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-white sm:bottom-8 sm:left-8 sm:right-8">
+                <div>
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.26em] text-[#F0D8B7]">
+                    The celebration edit
+                  </p>
+                  <p className="mt-2 font-brand text-3xl italic sm:text-4xl">
+                    Made for your moments
+                  </p>
+                </div>
+                <span className="mb-1 flex h-10 w-10 items-center justify-center rounded-full border border-white/70 text-lg" aria-hidden="true">
+                  ↗
+                </span>
+              </div>
+            </div>
+            <div className="absolute -bottom-5 -left-3 hidden bg-[#681C32] px-5 py-4 text-[#F8EBDD] shadow-sm sm:block lg:-left-8">
+              <p className="font-brand text-2xl italic">A little more you.</p>
+              <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/70">
+                Sarees · Jewellery · Occasion wear
+              </p>
             </div>
           </div>
         </div>
-        <div className="absolute bottom-8 right-8 hidden text-right text-[10px] uppercase tracking-[0.22em] text-white/70 lg:block">
-          <span className="block font-brand text-3xl italic text-[#E3C397]">
-            The art of dressing
-          </span>
-          beautifully
-        </div>
+        <div className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full border border-[#DCCFC3]/70" />
       </section>
 
       <section className="border-b border-[#EDE4DC] bg-[#FBF8F4]">
