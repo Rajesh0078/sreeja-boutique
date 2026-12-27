@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router";
 const products = [
- {id:1,name:"Royal Kanchipuram Bridal Silk Saree",category:"Bridal silk",color:"Crimson",fabric:"Pure silk",price:24999,originalPrice:29999,badge:"Bridal",image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85"},
- {id:2,name:"Bronze Sequin Cocktail Saree",category:"Party sarees",color:"Bronze",fabric:"Sequin georgette",price:12499,originalPrice:15999,badge:"New",image:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=900&q=85"},
- {id:3,name:"Emerald Green Traditional Silk Saree",category:"Traditional silk",color:"Emerald",fabric:"Pure silk",price:9899,originalPrice:11999,badge:"New",image:"https://images.unsplash.com/photo-1583391733958-d6e2b7f4f3d4?auto=format&fit=crop&w=900&q=85"},
- {id:4,name:"Midnight Blue Temple Border Saree",category:"Traditional silk",color:"Blue",fabric:"Silk cotton",price:8499,originalPrice:9999,badge:"New",image:"https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=900&q=85"},
- {id:5,name:"Haldi Mustard Soft Silk Saree",category:"Soft silk",color:"Mustard",fabric:"Soft silk",price:6299,originalPrice:7499,badge:"New",image:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=900&q=85"},
- {id:6,name:"Blush Rose Organza Saree",category:"Party sarees",color:"Rose",fabric:"Organza",price:5499,originalPrice:6999,badge:"Sold out",image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85",soldOut:true}
+ {id:1,name:"Royal Kanchipuram Bridal Silk Saree",category:"Bridal silk",color:"Crimson",fabric:"Pure silk",price:24999,originalPrice:29999,badge:"Bridal",image:"https://cdn.shopify.com/s/files/1/0710/6864/7740/files/Paithani_Silk_Saree_Rani_Red.webp?v=1756897560"},
+ {id:2,name:"Bronze Sequin Cocktail Saree",category:"Party sarees",color:"Bronze",fabric:"Sequin georgette",price:12499,originalPrice:15999,badge:"New",image:"https://peachmode.com/cdn/shop/products/file_29757005-8ec2-4209-ac90-c33ddd7b3308.jpg?v=1680863423"},
+ {id:3,name:"Emerald Green Traditional Silk Saree",category:"Traditional silk",color:"Emerald",fabric:"Pure silk",price:9899,originalPrice:11999,badge:"New",image:"https://www.taneira.com/dw/image/v2/BKMH_PRD/on/demandware.static/-/Sites-Taneira-product-catalog/default/dw7d3ca1d0/images/Taneira/Catalog/SAPP12AC2558_1.jpg?sh=1500&sw=1000"},
+ {id:4,name:"Midnight Blue Temple Border Saree",category:"Traditional silk",color:"Blue",fabric:"Silk cotton",price:8499,originalPrice:9999,badge:"New",image:"https://ethnicboutique.in/cdn/shop/files/RKS_7155.webp?v=1773654342&width=1400"},
+ {id:5,name:"Haldi Mustard Soft Silk Saree",category:"Soft silk",color:"Mustard",fabric:"Soft silk",price:6299,originalPrice:7499,badge:"New",image:"https://rmkv.com/cdn/shop/files/17-12-250318.webp?v=1770009454"},
+ {id:6,name:"Blush Rose Organza Saree",category:"Party sarees",color:"Rose",fabric:"Organza",price:5499,originalPrice:6999,badge:"Sold out",image:"https://i0.wp.com/akirasilk.com/wp-content/uploads/2024/12/345.jpg?fit=1280%2C1620&ssl=1",soldOut:true}
 ];
 const categories=["Bridal silk","Party sarees","Traditional silk","Soft silk","Organza"];
 const fabrics=["Pure silk","Sequin georgette","Silk cotton","Soft silk","Organza"];
@@ -23,14 +23,14 @@ export default function BridalCollection(){
  const clearAll=()=>{setSelected({category:[],color:[],fabric:[]});setMaxPrice(80000);};
  const visibleProducts=useMemo(()=>{const list=products.filter(product=>product.price<=maxPrice&&(!selected.category.length||selected.category.includes(product.category))&&(!selected.color.length||selected.color.includes(product.color))&&(!selected.fabric.length||selected.fabric.includes(product.fabric)));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));return list;},[selected,maxPrice,sort]);
  return <main className="bg-white text-[#30252A]">
-  <div className="mx-auto max-w-7xl px-5 pt-5 sm:px-8 lg:px-10"><nav aria-label="Breadcrumb" className="pb-5 text-[11px] text-[#938984]"><Link to="/" className="hover:text-[#681C32]">Home</Link><span className="mx-2">/</span><span className="text-[#681C32]">Bridal Collection</span></nav></div>
-  <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10"><div className="grid min-h-[190px] overflow-hidden bg-[#4A1426] md:grid-cols-[1.8fr_1fr]">
+  <div className="w-full px-4 pt-5 sm:px-6 lg:px-10"><nav aria-label="Breadcrumb" className="pb-5 text-[11px] text-[#938984]"><Link to="/" className="hover:text-[#681C32]">Home</Link><span className="mx-2">/</span><span className="text-[#681C32]">Bridal Collection</span></nav></div>
+  <section className="w-full px-4 sm:px-6 lg:px-10"><div className="grid min-h-[190px] overflow-hidden bg-[#4A1426] md:grid-cols-[1.8fr_1fr]">
    <div className="flex flex-col justify-center px-7 py-9 text-white sm:px-10 lg:px-14"><p className="mb-3 text-[9px] font-semibold uppercase tracking-[0.28em] text-[#E6C59D]">Sreeja's bridal edit</p><h1 className="font-brand text-4xl leading-tight sm:text-5xl">Bridal Collection</h1><p className="mt-3 max-w-lg text-xs leading-6 text-white/75 sm:text-sm">Silks, heirloom weaves and statement drapes for your most beautiful celebrations.</p></div>
    <div className="relative hidden min-h-[190px] md:block"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=85" alt="Bridal saree collection" className="absolute inset-0 h-full w-full object-cover object-center"/><div className="absolute inset-0 bg-gradient-to-r from-[#4A1426]/30 to-transparent"/></div>
   </div></section>
-  <section className="mx-auto max-w-7xl px-5 pb-20 pt-7 sm:px-8 lg:px-10 lg:pt-9">
+  <section className="w-full px-4 pb-20 pt-7 sm:px-6 lg:px-10 lg:pt-9">
    <div className="mb-5 flex items-center justify-between border-b border-[#EEE8E3] pb-4 lg:hidden"><span className="font-brand text-2xl">Filters</span><button type="button" onClick={()=>setFiltersOpen(open=>!open)} className="border border-[#D9CFCA] px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#681C32]">{filtersOpen?"Hide filters":"Show filters"}</button></div>
-   <div className="grid gap-7 lg:grid-cols-[172px_minmax(0,1fr)] lg:gap-8">
+   <div className="grid gap-7 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-8">
     <aside className={`${filtersOpen?"block":"hidden"} lg:block`}>
      <div className="mb-4 hidden items-center justify-between lg:flex"><h2 className="font-brand text-2xl">Filters</h2><button type="button" onClick={clearAll} className="text-[10px] text-[#8A4658] hover:text-[#681C32]">Clear all</button></div>
      <div className="border-b border-[#EEE8E3] py-4"><div className="mb-3 flex items-center justify-between text-[10px] text-[#8D8580]"><span>Price up to</span><span>{money(maxPrice)}</span></div><input aria-label="Maximum price" type="range" min="5000" max="80000" step="1000" value={maxPrice} onChange={event=>setMaxPrice(Number(event.target.value))} className="w-full accent-[#681C32]"/><div className="mt-1 flex justify-between text-[9px] text-[#A49B95]"><span>₹5,000</span><span>₹80,000</span></div></div>
