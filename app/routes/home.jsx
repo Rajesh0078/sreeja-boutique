@@ -3,37 +3,6 @@ import { Link } from "react-router";
 import NewsLetter from "../components/NewsLetter";
 import { products, formatPrice } from "../data/products";
 
-const categories = [
-  {
-    name: "Bridal Sarees",
-    note: "For the moments you will remember forever",
-    image:
-      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=85",
-    to: "/bridal-collection",
-  },
-  {
-    name: "Everyday Elegance",
-    note: "Beautiful weaves for every day",
-    image:
-      "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1000&q=85",
-    to: "/sarees",
-  },
-  {
-    name: "Jewellery",
-    note: "The finishing touch to every look",
-    image:
-      "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=85",
-    to: "/jewellery",
-  },
-  {
-    name: "Occasion Wear",
-    note: "Made for celebrations, big and small",
-    image:
-      "https://labelmonik.com/cdn/shop/files/MK_50.png?v=1769162789&width=1000",
-    to: "/dresses",
-  },
-];
-
 const bestsellerIds = [
   "royal-kanchipuram-bridal-silk-saree",
   "liyara-temple-necklace-set",
@@ -46,11 +15,9 @@ const newArrivalIds = [
   "ruby-pearl-bridal-choker",
   "antique-gold-jhumka-earrings",
 ];
+
 const bestsellers = bestsellerIds.map(id => products.find(product => product.id === id)).filter(Boolean);
-const newArrivals = newArrivalIds.map(id => products.find(product => product.id === id)).filter(Boolean);port React from "react";
-import { Link } from "react-router";
-import NewsLetter from "../components/NewsLetter";
-import { products, formatPrice } from "../data/products";
+const newArrivals = newArrivalIds.map(id => products.find(product => product.id === id)).filter(Boolean);
 
 const categories = [
   {
