@@ -143,9 +143,9 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[590px] lg:ml-auto">
+          <div className="relative mx-auto w-full max-w-110 lg:ml-auto">
             <div className="absolute -right-5 -top-5 h-[78%] w-[78%] border border-[#C7A47D] sm:-right-7 sm:-top-7" />
-            <div className="relative h-[min(68dvh,590px)] min-h-[390px] overflow-hidden bg-[#E8DCD0]">
+            <div className="relative h-[min(68dvh,590px)] min-h-97.5 overflow-hidden">
               <img
                 src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1600&q=90"
                 alt="Elegant Indian ethnic wear styled for a celebration"
@@ -165,12 +165,6 @@ export default function Home() {
                   ↗
                 </span>
               </div>
-            </div>
-            <div className="absolute -bottom-5 -left-3 hidden bg-[#681C32] px-5 py-4 text-[#F8EBDD] shadow-sm sm:block lg:-left-8">
-              <p className="font-brand text-2xl italic">A little more you.</p>
-              <p className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/70">
-                Sarees · Jewellery · Occasion wear
-              </p>
             </div>
           </div>
         </div>
