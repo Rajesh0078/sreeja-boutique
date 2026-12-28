@@ -7,7 +7,7 @@ const Header = () => {
   return (
     <div className='py-3 px-10 border-b border-b-slate-200 grid grid-cols-3 items-center'>
       <div className='flex gap-8 text-[15px'>
-        <Link to={'/'} >Bridal Collection</Link>
+        <Link to={'/bridal-collection'} >Bridal Collection</Link>
         <Link to={'/sarees'} >Sarees</Link>
         <Link to={'/jewellery'} >Jewellery</Link>
       </div>

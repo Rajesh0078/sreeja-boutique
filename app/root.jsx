@@ -38,7 +38,7 @@ export function Layout({ children }) {
           The Wedding Season Edit: 10% off with code BRIDE10 · Free delivery above ₹4,999
         </div>
         <Header />
-        <div className="px-10">{children}</div>
+        {children}
         <Footer />
         <ScrollRestoration />
         <Scripts />
